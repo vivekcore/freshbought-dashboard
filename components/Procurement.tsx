@@ -38,7 +38,7 @@ export default function Procurement() {
     const [s, p, productsResult] = await Promise.allSettled([
       api<Supplier[]>("/admin/suppliers"),
       api<PurchaseOrder[]>("/admin/purchase-orders"),
-      api<{items: Product[]}>("/admin/products?limit=200&page=1"),
+      api<{items: Product[]}>("/admin/products?limit=100&page=1"),
     ]);
     if (s.status === "fulfilled") setSuppliers(Array.isArray(s.value) ? s.value : []);
     else setError(s.reason instanceof Error ? s.reason.message : "Could not load suppliers.");
@@ -54,7 +54,7 @@ export default function Procurement() {
     event.preventDefault(); if (busy) return;
     setBusy(true); setError(""); setNotice("");
     try {
-      await api("/admin/suppliers", { method: "POST", body: JSON.stringify(supplierForm) });
+      await api("/admin/suppliers", { method: "POST", body: JSON.stringify({ supplierName: supplierForm.supplierName, contactName: supplierForm.contactName || undefined, email: supplierForm.email || undefined, phone: supplierForm.phone || undefined, city: supplierForm.city || undefined, country: supplierForm.country || undefined }) });
       setSupplierForm({ supplierName: "", contactName: "", email: "", phone: "", city: "", country: "Canada" });
       setShowSupplierForm(false); setNotice("Supplier created."); await load();
     } catch (e) { setError(e instanceof Error ? e.message : "Could not create supplier."); }
