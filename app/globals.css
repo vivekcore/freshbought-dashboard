@@ -1930,3 +1930,15 @@ a {
 .fb-supplier-card small { color:var(--muted); font-size:11px; overflow-wrap:anywhere; }
 @media(max-width:760px) { .fb-procurement-form { grid-template-columns:repeat(2,minmax(0,1fr)); } .fb-po-line { grid-template-columns:1fr 1fr; } .fb-po-line label:first-child { grid-column:1/-1; } .fb-remove-line { grid-column:2; justify-self:end; } }
 @media(max-width:520px) { .fb-procurement-actions { justify-content:flex-start; } .fb-procurement-form { grid-template-columns:1fr; } .fb-notes-field { grid-column:auto; } .fb-po-line { grid-template-columns:1fr; } .fb-po-line label:first-child { grid-column:auto; } .fb-remove-line { grid-column:auto; } }
+
+
+/* ── Explicit backend integration states ─────────────────────────────────── */
+.fb-integration-card { max-width:900px; padding:26px; }
+.fb-integration-card h1 { margin:8px 0; color:var(--ink); font-size:26px; }
+.fb-integration-card>p { color:var(--muted); font-size:13px; line-height:1.65; }
+.fb-integration-card h2 { margin:24px 0 10px; color:var(--ink); font-size:15px; }
+.fb-integration-card ul { display:flex; flex-direction:column; gap:10px; padding-left:20px; color:var(--ink); font-size:13px; line-height:1.6; }
+.fb-integration-card code { padding:2px 5px; border-radius:4px; background:var(--paper); font-size:12px; }
+.fb-integration-status { display:inline-flex; align-items:center; gap:8px; margin-top:12px; padding:8px 11px; border:1px solid #edcba8; border-radius:8px; background:#fff9f2; color:#88542a; font-size:12px; font-weight:700; }
+.fb-integration-status span { width:8px; height:8px; border-radius:50%; background:#d47b43; }
+.fb-integration-card .fb-integration-footnote { margin-top:22px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; }
