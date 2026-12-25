@@ -9,11 +9,14 @@ export default function WorkerShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
 
+  const isTeamMember = (permissions.roles?.includes("assign") ?? false) || (permissions.orders?.includes("update") ?? false) || (permissions.inventory?.includes("update") ?? false) || (permissions.deliveries?.includes("update") ?? false) || (permissions.support?.includes("update") ?? false) || (permissions.products?.includes("update") ?? false);
   const navItems = [
+    { key: "overview", label: "Operations overview", icon: "⌂", path: "/", enabled: isTeamMember },
     { key: "support", label: "Support inbox", icon: "▤", path: "/support", enabled: permissions.support?.includes("update") ?? false },
     { key: "deliveries", label: "Deliveries", icon: "⌖", path: "/deliveries", enabled: permissions.deliveries?.includes("update") ?? false },
-    { key: "catalog", label: "Products & inventory", icon: "◈", path: "/catalog", enabled: permissions.products?.includes("update") ?? false },
-    { key: "payments", label: "Payments", icon: "₊", path: "/payments", enabled: permissions.payments?.includes("read") ?? false },
+    { key: "catalog", label: "Products & inventory", icon: "◈", path: "/catalog", enabled: (permissions.products?.includes("update") ?? false) || (permissions.inventory?.includes("read") ?? false) },
+    { key: "procurement", label: "Procurement", icon: "▧", path: "/procurement", enabled: permissions.inventory?.includes("read") ?? false },
+    { key: "payments", label: "Payments", icon: "₊", path: "/payments", enabled: isTeamMember && (permissions.payments?.includes("read") ?? false) },
     { key: "team", label: "Team & access", icon: "♙", path: "/team", enabled: permissions.roles?.includes("assign") ?? false },
     { key: "orders", label: "Orders", icon: "▤", path: "/orders", enabled: permissions.orders?.includes("update") ?? false },
   ].filter((item) => item.enabled);

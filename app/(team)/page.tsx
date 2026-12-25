@@ -1,17 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useWorker } from "../auth-context";
+import Overview from "@/components/Overview";
 
 export default function TeamHome() {
-  const router = useRouter();
-
-  useEffect(() => {
-    const { pathname } = window.location;
-    if (pathname === "/" || pathname === "/team") {
-      router.replace("/support");
-    }
-  }, [router]);
-
-  return null;
+  const { worker, loading } = useWorker();
+  if (loading || !worker) return null;
+  return <Overview />;
 }

@@ -136,7 +136,7 @@ export default function Payments({ canRefund }: { canRefund?: boolean }) {
           <tbody>
             {visiblePayments.map((payment) => {
               const available = remaining(payment);
-              const canRefundPayment = canRefund !== false && available > 0 && ["captured", "partially_refunded"].includes(payment.payment_status) && Boolean(payment.provider_payment_id);
+              const canRefundPayment = false; // Refunds are not implemented by the connected backend yet.
               return (
                 <tr key={payment.payment_id}>
                   <td title={payment.payment_id}>{payment.payment_id.slice(0, 8)}…</td>

@@ -92,13 +92,13 @@ export default function SupportPage() {
 
   async function loadCases() {
     const result = await api<{ items: SupportCase[] }>(
-      "/support/manage/cases?limit=100&offset=0",
+      "/support/cases?limit=100&offset=0",
     );
     setCases(result.items);
   }
 
   async function loadDetail(caseId: string) {
-    const detail = await api<CaseDetails>(`/support/manage/cases/${caseId}`);
+    const detail = await api<CaseDetails>(`/support/cases/${caseId}`);
     setSelected(detail);
     setEditStatus(detail.case_status);
   }
