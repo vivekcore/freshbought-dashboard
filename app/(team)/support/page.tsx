@@ -98,7 +98,7 @@ export default function SupportPage() {
   }
 
   async function loadDetail(caseId: string) {
-    const detail = await api<CaseDetails>(`/support/manage/cases/${caseId}`);
+    const detail = await api<CaseDetails>(`/support/cases/${caseId}`);
     setSelected(detail);
     setEditStatus(detail.case_status);
   }
