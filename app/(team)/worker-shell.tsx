@@ -10,9 +10,10 @@ export default function WorkerShell({ children }: { children: ReactNode }) {
   const router = useRouter();
 
   const navItems = [
+    { key: "overview", label: "Operations overview", icon: "⌂", path: "/", enabled: true },
     { key: "support", label: "Support inbox", icon: "▤", path: "/support", enabled: permissions.support?.includes("update") ?? false },
     { key: "deliveries", label: "Deliveries", icon: "⌖", path: "/deliveries", enabled: permissions.deliveries?.includes("update") ?? false },
-    { key: "catalog", label: "Products & inventory", icon: "◈", path: "/catalog", enabled: permissions.products?.includes("update") ?? false },
+    { key: "catalog", label: "Products & inventory", icon: "◈", path: "/catalog", enabled: (permissions.products?.includes("update") ?? false) || (permissions.inventory?.includes("read") ?? false) },
     { key: "payments", label: "Payments", icon: "₊", path: "/payments", enabled: permissions.payments?.includes("read") ?? false },
     { key: "team", label: "Team & access", icon: "♙", path: "/team", enabled: permissions.roles?.includes("assign") ?? false },
     { key: "orders", label: "Orders", icon: "▤", path: "/orders", enabled: permissions.orders?.includes("update") ?? false },
